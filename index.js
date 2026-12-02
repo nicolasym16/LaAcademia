@@ -10,12 +10,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Conexión: en Railway usa las variables del servicio MySQL, en tu PC usa localhost
-const conexion = mysql.createPool({
-    host: process.env.MYSQLHOST || "localhost",
-    port: process.env.MYSQLPORT || 3306,
-    database: process.env.MYSQLDATABASE || "academia",
-    user: process.env.MYSQLUSER || "root",
-    password: process.env.MYSQLPASSWORD || ""
+let conexion = mysql.createConnection({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT
 });
 
 // Muestra un mensaje y vuelve a la página indicada
