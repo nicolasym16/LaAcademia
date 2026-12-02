@@ -187,4 +187,96 @@ app.post("/valores", function (req, res) {
             if (err) {
 
                 if (err.code === "ER_DUP_ENTRY") {
-            
+                    return volver(res, "Ese DNI ya está registrado");
+                }
+
+                console.error(err);
+                return volver(res, "Problemas al registrar");
+            }
+
+            volver(res, "Alumno registrado correctamente");
+        }
+    );
+
+});
+
+// ACTUALIZAR
+
+app.post("/actualizar/:id", function (req, res) {
+
+    const id = req.params.id;
+
+    const alumno = datosAlumno(req.body);
+
+    const error = validarAlumno(alumno);
+
+    if (error) {
+        return volver(res, error);
+    }
+
+    const sql = `
+        UPDATE alumnos
+        SET dni = ?,
+            nombres = ?,
+            correo = ?,
+            celular = ?
+        WHERE id = ?
+    `;
+
+    conexion.query(
+        sql,
+        [
+            alumno.dni,
+            alumno.nombres,
+            alumno.correo,
+            alumno.celular,
+            id
+        ],
+        function (err) {
+
+            if (err) {
+
+                if (err.code === "ER_DUP_ENTRY") {
+                    return volver(
+                        res,
+                        "Ese DNI ya pertenece a otro alumno"
+                    );
+                }
+
+                console.error(err);
+                return volver(res, "Problemas al actualizar");
+            }
+
+            volver(res, "Alumno actualizado correctamente");
+        }
+    );
+
+});
+
+// ELIMINAR
+
+app.post("/eliminar/:id", function (req, res) {
+
+    conexion.query(
+        "DELETE FROM alumnos WHERE id = ?",
+        [req.params.id],
+        function (error) {
+
+            if (error) {
+                console.error(error);
+                return volver(res, "Problemas al eliminar");
+            }
+
+            volver(res, "Alumno eliminado correctamente");
+        }
+    );
+
+});
+
+// PUERTO
+
+const PUERTO = process.env.PORT || 3000;
+
+app.listen(PUERTO, function () {
+    console.log("Servidor ejecutándose en puerto " + PUERTO);
+});
