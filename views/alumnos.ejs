@@ -1,91 +1,232 @@
 <!doctype html>
-<html lang="es" data-bs-theme="light">
-    <head>
-        <title>Alumnos - Academia triunfadores</title>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <!-- Bootstrap CSS v5.3.8 -->
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-            crossorigin="anonymous"
-        />
-    </head>
+<html lang="es">
 
-    <body>
-        <header class="my-4">
-            <h1 class="text-center">ALUMNOS REGISTRADOS</h1>
-            <h2 class="text-center fs-4">REGISTRAR ALUMNO</h2>
-        </header>
+<head>
+    <title>Gestión de Alumnos</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <main class="container">
-            <form action="/valores" method="post">
-                <div class="row g-2">
-                    <div class="col-lg-3">
-                        <input type="text" name="dni" placeholder="Coloca el DNI" maxlength="8" pattern="\d{8}" title="8 dígitos" required class="form-control">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd, #6f42c1);
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .titulo {
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .btn {
+            font-weight: 600;
+        }
+
+        .volver {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container contenedor">
+
+    <h1 class="titulo">🎓 Gestión de Alumnos</h1>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            Registrar Alumno
+        </div>
+
+        <div class="card-body">
+
+            <form
+                action="/valores"
+                method="post"
+                onsubmit="return confirm('¿Desea registrar este alumno?');">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <input
+                            type="text"
+                            name="dni"
+                            class="form-control"
+                            placeholder="DNI"
+                            maxlength="8"
+                            pattern="\d{8}"
+                            required>
                     </div>
-                    <div class="col-lg-3">
-                        <input type="text" name="nombres" placeholder="Coloca los Nombres" required class="form-control">
+
+                    <div class="col-md-3">
+                        <input
+                            type="text"
+                            name="nombres"
+                            class="form-control"
+                            placeholder="Nombres completos"
+                            required>
                     </div>
-                    <div class="col-lg-3">
-                        <input type="email" name="correo" placeholder="Coloca el Correo Electrónico" required class="form-control">
+
+                    <div class="col-md-3">
+                        <input
+                            type="email"
+                            name="correo"
+                            class="form-control"
+                            placeholder="Correo electrónico"
+                            required>
                     </div>
-                    <div class="col-lg-3">
-                        <input type="tel" name="celular" placeholder="Coloca el Celular" maxlength="9" pattern="\d{9}" title="9 dígitos" required class="form-control">
+
+                    <div class="col-md-3">
+                        <input
+                            type="tel"
+                            name="celular"
+                            class="form-control"
+                            placeholder="Celular"
+                            maxlength="9"
+                            pattern="\d{9}"
+                            required>
                     </div>
+
                 </div>
-                <div class="row g-2 mt-1">
-                    <div class="col-lg-6">
-                        <button type="submit" class="form-control bg-dark text-white">AGREGAR ALUMNO</button>
+
+                <div class="row mt-3">
+
+                    <div class="col-md-6">
+                        <button
+                            type="submit"
+                            class="btn btn-success w-100">
+                            ✅ Registrar Alumno
+                        </button>
                     </div>
-                    <div class="col-lg-6">
-                        <button type="reset" class="form-control bg-primary text-white">LIMPIAR</button>
+
+                    <div class="col-md-6">
+                        <button
+                            type="reset"
+                            class="btn btn-secondary w-100"
+                            onclick="return confirm('¿Desea limpiar el formulario?');">
+                            🔄 Limpiar
+                        </button>
                     </div>
+
                 </div>
+
             </form>
 
+        </div>
+    </div>
+
+    <div class="card">
+
+        <div class="card-header bg-dark text-white">
+            Alumnos Registrados
+        </div>
+
+        <div class="card-body">
+
             <div class="table-responsive">
-                <table class="table my-5">
-                    <thead class="table-dark">
+
+                <table class="table table-hover table-striped align-middle">
+
+                    <thead class="table-primary">
                         <tr>
-                            <td>DNI</td>
-                            <td>Nombres</td>
-                            <td>Correo</td>
-                            <td>Celular</td>
-                            <td>Acciones</td>
+                            <th>DNI</th>
+                            <th>Nombres</th>
+                            <th>Correo</th>
+                            <th>Celular</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
+
                     <tbody>
-                        <% alumnos.forEach(function(alumno) { %>
+
+                    <% alumnos.forEach(function(alumno) { %>
+
                         <tr>
                             <td><%= alumno.dni %></td>
                             <td><%= alumno.nombres %></td>
                             <td><%= alumno.correo %></td>
                             <td><%= alumno.celular %></td>
-                            <td class="d-flex gap-2">
-                                <a href="/editar/<%= alumno.id %>" class="btn btn-sm btn-primary">Editar</a>
-                                <form action="/eliminar/<%= alumno.id %>" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar a este alumno?');">
-                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+
+                            <td>
+
+                                <a href="/editar/<%= alumno.id %>"
+                                   class="btn btn-warning btn-sm">
+                                   ✏️ Editar
+                                </a>
+
+                                <form
+                                    action="/eliminar/<%= alumno.id %>"
+                                    method="post"
+                                    class="d-inline"
+                                    onsubmit="return confirm('¿Seguro que deseas eliminar este alumno?');">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger btn-sm">
+                                        🗑 Eliminar
+                                    </button>
+
                                 </form>
+
                             </td>
                         </tr>
-                        <% }); %>
-                        <% if (alumnos.length === 0) { %>
-                        <tr><td colspan="5" class="text-center text-muted">Aún no hay alumnos registrados</td></tr>
-                        <% } %>
+
+                    <% }); %>
+
+                    <% if(alumnos.length === 0) { %>
+
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                No hay alumnos registrados
+                            </td>
+                        </tr>
+
+                    <% } %>
+
                     </tbody>
+
                 </table>
+
             </div>
 
-            <p><a href="/">&larr; Volver al inicio</a></p>
-        </main>
+        </div>
 
-        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
-        <script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-            crossorigin="anonymous"
-        ></script>
-    </body>
+    </div>
+
+    <div class="mt-3">
+        <a href="/" class="volver">
+            ← Volver al inicio
+        </a>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>
