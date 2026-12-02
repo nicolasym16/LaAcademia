@@ -1,0 +1,16 @@
+{
+  "name": "academia-triunfadores",
+  "version": "1.0.0",
+  "description": "Academia Triunfadores - CRUD de alumnos con Node, Express y MySQL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mysql2": "^3.25.0"
+  }
+}

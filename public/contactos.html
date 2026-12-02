@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <title>Academia triunfadores</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="css/galeria.css">
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css">
+    </head>
+
+    <body class="d-flex flex-column min-vh-100">
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark fixed-top">
+        <div class="container">
+                <a class="navbar-brand" href="#"><img src="img/logo.png" alt="" width="80px"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-lg-flex justify-content-end" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="nosotros.html">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="galeria.html">Galeria</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Serivicios
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                        <li><a class="dropdown-item" href="login.html">Login</a></li>
+                        <li><a class="dropdown-item" href="contactos.html">Contactos</a></li>
+                        <li><a class="dropdown-item" href="/alumnos">Alumnos</a></li>
+                    </ul>
+                    </li>
+                </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mapa mt-5 pt-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.475896931891!2d-77.01083562319026!3d-12.079538488160303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c62a3aeabe45%3A0x890ccaf7287c2f39!2sDe%20Las%20Armas%2C%20San%20Luis%2015021!5e0!3m2!1ses!2spe!4v1794197015054!5m2!1ses!2spe" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ></iframe>
+        </div>
+        <div class="contactos">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                        <form action="/contacto" method="POST">
+                            <p>Apellidos y Nombres</p>
+                            <input type="text" class="form-control" id="" placeholder="Ingresa tus Nombres" name="nombres" required>
+                            <br>
+                            <p>Dirección</p>
+                            <input type="text" class="form-control" placeholder="Ingrese su Dirección" name="direction" required>
+                            <br>
+                            <p>Correo</p>
+                            <input type="email" name="correo" class="form-control" id="" placeholder="Ingrese su Correo" required>
+                            <br>
+                            <p>Comentarios</p>
+                            <textarea name="comentarios" id="" cols="30" rows="10" class="form-control" required></textarea>
+                            <br>
+                            <button class="form-control bg-dark text-white">Enviar</button>
+                        </form>
+                    </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="social bg-dark mt-5 pt-5 ">
+            <div class="redes text-white text-center" style="font-size: 30px;">
+                <i class="bi bi-facebook m-3"></i>
+                <i class="bi bi-instagram m-3"></i>
+                <i class="bi bi-youtube m-3"></i>
+                <i class="bi bi-twitter m-3"></i>
+            </div>
+        </div>
+
+        <footer class="bg-dark text-white pt-5">
+            <div class="container">
+                <p class="text-center">Todos los Derechos Reservados &copy; a Sebastean Zavaleta Rodriguez</p>
+            </div>
+        </footer>
+        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+        <script src="https://code.jquery.com/jquery-3.7.0.js" integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM=" crossorigin="anonymous"></script>
+        
+        <script class="bg-dark text-white py-3 mt-auto">
+            /*Mostrar Galeria*/
+            $(".img-galeria").click(function(a){
+                let img=a.target.src;
+                let modelo='<div class="modelo"><img src=" '+img+' " alt="" class="img-modelo"><div class="cerrar">X</div></div>';
+            $("body, html").append(modelo);
+
+            /*Bootn Cerrar (x)*/
+            $(".cerrar").click(function(){
+                $(".modelo").remove();
+            })
+
+            /*Tecla Escape para cerrar la img*/
+            $("body, html").keyup(function(e){
+                if(e.which==27){
+                    $(".modelo").hide();
+                }
+            })
+              
+            });
+        </script>
+    </body>
+</html>

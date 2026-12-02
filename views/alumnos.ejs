@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+    <head>
+        <title>Alumnos - Academia triunfadores</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+        <header class="my-4">
+            <h1 class="text-center">ALUMNOS REGISTRADOS</h1>
+            <h2 class="text-center fs-4">REGISTRAR ALUMNO</h2>
+        </header>
+
+        <main class="container">
+            <form action="/valores" method="post">
+                <div class="row g-2">
+                    <div class="col-lg-3">
+                        <input type="text" name="dni" placeholder="Coloca el DNI" maxlength="8" pattern="\d{8}" title="8 dígitos" required class="form-control">
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="text" name="nombres" placeholder="Coloca los Nombres" required class="form-control">
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="email" name="correo" placeholder="Coloca el Correo Electrónico" required class="form-control">
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="tel" name="celular" placeholder="Coloca el Celular" maxlength="9" pattern="\d{9}" title="9 dígitos" required class="form-control">
+                    </div>
+                </div>
+                <div class="row g-2 mt-1">
+                    <div class="col-lg-6">
+                        <button type="submit" class="form-control bg-dark text-white">AGREGAR ALUMNO</button>
+                    </div>
+                    <div class="col-lg-6">
+                        <button type="reset" class="form-control bg-primary text-white">LIMPIAR</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table my-5">
+                    <thead class="table-dark">
+                        <tr>
+                            <td>DNI</td>
+                            <td>Nombres</td>
+                            <td>Correo</td>
+                            <td>Celular</td>
+                            <td>Acciones</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% alumnos.forEach(function(alumno) { %>
+                        <tr>
+                            <td><%= alumno.dni %></td>
+                            <td><%= alumno.nombres %></td>
+                            <td><%= alumno.correo %></td>
+                            <td><%= alumno.celular %></td>
+                            <td class="d-flex gap-2">
+                                <a href="/editar/<%= alumno.id %>" class="btn btn-sm btn-primary">Editar</a>
+                                <form action="/eliminar/<%= alumno.id %>" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar a este alumno?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }); %>
+                        <% if (alumnos.length === 0) { %>
+                        <tr><td colspan="5" class="text-center text-muted">Aún no hay alumnos registrados</td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><a href="/">&larr; Volver al inicio</a></p>
+        </main>
+
+        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>

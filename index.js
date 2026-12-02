@@ -1,0 +1,161 @@
+const express = require("express");
+const mysql = require("mysql2");
+
+const app = express();
+
+app.use(express.static(__dirname + "/public"));
+app.set("view engine", "ejs");
+app.set("views", __dirname + "/views");
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+// Conexión: en Railway usa las variables del servicio MySQL, en tu PC usa localhost
+const conexion = mysql.createPool({
+    host: process.env.MYSQLHOST || "localhost",
+    port: process.env.MYSQLPORT || 3306,
+    database: process.env.MYSQLDATABASE || "academia",
+    user: process.env.MYSQLUSER || "root",
+    password: process.env.MYSQLPASSWORD || ""
+});
+
+// Muestra un mensaje y vuelve a la página indicada
+function volver(res, mensaje, destino) {
+    res.send(`
+        <script>
+            alert(${JSON.stringify(mensaje)});
+            window.location.href=${JSON.stringify(destino || "/alumnos")};
+        </script>
+    `);
+}
+
+// Devuelve el texto del error, o null si todo está bien
+function validarAlumno({ dni, nombres, correo, celular }) {
+    if (!/^\d{8}$/.test(dni)) return "El DNI debe tener 8 dígitos";
+    if (!nombres) return "Ingresa los nombres";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return "El correo no es válido";
+    if (!/^\d{9}$/.test(celular)) return "El celular debe tener 9 dígitos";
+    return null;
+}
+
+// Limpia los datos que llegan del formulario
+function datosAlumno(body) {
+    return {
+        dni: String(body.dni || "").trim(),
+        nombres: String(body.nombres || "").trim(),
+        correo: String(body.correo || "").trim(),
+        celular: String(body.celular || "").trim()
+    };
+}
+
+// ================= PÁGINA PRINCIPAL =================
+app.get("/", function (req, res) {
+    res.sendFile(__dirname + "/public/index.html");
+});
+
+// ================= CONTACTO (formulario de contactos.html) =================
+app.post("/contacto", function (req, res) {
+    const { nombres, direction, correo, comentarios } = req.body;
+    const sql = "INSERT INTO contacto (nombres, direccion, correo, comentarios) VALUES (?, ?, ?, ?)";
+
+    conexion.query(sql, [nombres, direction, correo, comentarios], function (error) {
+        if (error) {
+            console.error(error);
+            return volver(res, "Problemas al Enviar", "/");
+        }
+        volver(res, "Datos enviados correctamente", "/");
+    });
+});
+
+// ================= LOGIN =================
+app.post("/login", function (req, res) {
+    const { usuario, password } = req.body;
+    const sql = "SELECT id FROM usuarios WHERE usuario = ? AND password = SHA2(?, 256)";
+
+    conexion.query(sql, [usuario, password], function (error, resultados) {
+        if (error) {
+            console.error(error);
+            return volver(res, "Problemas al Conectar", "/login.html");
+        }
+        if (resultados.length === 1) {
+            return res.redirect("/pagina.html");
+        }
+        volver(res, "Usuario Incorrecto", "/login.html");
+    });
+});
+
+// ================= CRUD DE ALUMNOS =================
+
+// READ: listar alumnos
+app.get("/alumnos", function (req, res) {
+    conexion.query("SELECT * FROM alumnos ORDER BY id DESC", function (error, resultados) {
+        if (error) {
+            console.error(error);
+            return res.status(500).send("Error al listar los alumnos. ¿Ejecutaste sql/academia.sql?");
+        }
+        res.render("alumnos", { alumnos: resultados });
+    });
+});
+
+// CREATE: registrar alumno
+app.post("/valores", function (req, res) {
+    const alumno = datosAlumno(req.body);
+    const error = validarAlumno(alumno);
+    if (error) return volver(res, error);
+
+    const sql = "INSERT INTO alumnos (dni, nombres, correo, celular) VALUES (?, ?, ?, ?)";
+    conexion.query(sql, [alumno.dni, alumno.nombres, alumno.correo, alumno.celular], function (err) {
+        if (err) {
+            if (err.code === "ER_DUP_ENTRY") return volver(res, "Ese DNI ya está registrado");
+            console.error(err);
+            return volver(res, "Problemas al registrar");
+        }
+        res.redirect("/alumnos");
+    });
+});
+
+// UPDATE (1/2): mostrar el formulario con los datos del alumno
+app.get("/editar/:id", function (req, res) {
+    conexion.query("SELECT * FROM alumnos WHERE id = ?", [req.params.id], function (error, resultados) {
+        if (error) {
+            console.error(error);
+            return volver(res, "Problemas al buscar el alumno");
+        }
+        if (resultados.length === 0) return volver(res, "Alumno no encontrado");
+        res.render("editar", { alumno: resultados[0] });
+    });
+});
+
+// UPDATE (2/2): guardar los cambios
+app.post("/actualizar/:id", function (req, res) {
+    const id = req.params.id;
+    const alumno = datosAlumno(req.body);
+    const error = validarAlumno(alumno);
+    if (error) return volver(res, error, "/editar/" + id);
+
+    const sql = "UPDATE alumnos SET dni = ?, nombres = ?, correo = ?, celular = ? WHERE id = ?";
+    conexion.query(sql, [alumno.dni, alumno.nombres, alumno.correo, alumno.celular, id], function (err) {
+        if (err) {
+            if (err.code === "ER_DUP_ENTRY") return volver(res, "Ese DNI ya pertenece a otro alumno", "/editar/" + id);
+            console.error(err);
+            return volver(res, "Problemas al actualizar");
+        }
+        res.redirect("/alumnos");
+    });
+});
+
+// DELETE: eliminar alumno
+app.post("/eliminar/:id", function (req, res) {
+    conexion.query("DELETE FROM alumnos WHERE id = ?", [req.params.id], function (error) {
+        if (error) {
+            console.error(error);
+            return volver(res, "Problemas al eliminar");
+        }
+        res.redirect("/alumnos");
+    });
+});
+
+// Railway asigna el puerto en la variable PORT
+const PUERTO = process.env.PORT || 3000;
+app.listen(PUERTO, () => {
+    console.log("Servidor creado en el puerto " + PUERTO);
+});

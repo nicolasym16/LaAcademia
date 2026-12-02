@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+    <head>
+        <title>Editar alumno - Academia triunfadores</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+        <header class="my-4">
+            <h1 class="text-center">EDITAR ALUMNO</h1>
+        </header>
+
+        <main class="container">
+            <div class="row">
+                <div class="col-lg-4"></div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <form action="/actualizar/<%= alumno.id %>" method="post">
+                                <p class="mb-1">DNI</p>
+                                <input type="text" name="dni" maxlength="8" pattern="\d{8}" title="8 dígitos" required class="form-control" value="<%= alumno.dni %>">
+                                <br>
+                                <p class="mb-1">Nombres</p>
+                                <input type="text" name="nombres" required class="form-control" value="<%= alumno.nombres %>">
+                                <br>
+                                <p class="mb-1">Correo</p>
+                                <input type="email" name="correo" required class="form-control" value="<%= alumno.correo %>">
+                                <br>
+                                <p class="mb-1">Celular</p>
+                                <input type="tel" name="celular" maxlength="9" pattern="\d{9}" title="9 dígitos" required class="form-control" value="<%= alumno.celular %>">
+                                <br>
+                                <button type="submit" class="form-control bg-dark text-white">GUARDAR CAMBIOS</button>
+                                <a href="/alumnos" class="btn btn-link w-100 mt-2">Cancelar</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4"></div>
+            </div>
+        </main>
+
+        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>
